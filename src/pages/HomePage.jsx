@@ -2,21 +2,21 @@ import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import AboutMindCare from "../components/AboutMindCare";
-import Footer from "../components/Footer"; // ✅ ADD THIS
+import Footer from "../components/Footer";
 
 /* IMAGES */
-import activitiesImg from "../assets/activities.jpeg";
-import gamesImg from "../assets/games.jpeg";
-import relaxingImg from "../assets/relaxing.webp";
-import chatImg from "../assets/chat.jpeg";
-import resourcesImg from "../assets/resources.jpg";
-import songsImg from "../assets/songs.jpeg";
+import heroBg from "../assets/nature-bg.jpg"; 
+import activitiesImg from "../assets/activities.jpg";
+import gamesImg from "../assets/games.avif";
+import relaxingImg from "../assets/relaxing.jpg";
+import chatImg from "../assets/chat.jpg";
+import resourcesImg from "../assets/resources.jpeg";
+import songsImg from "../assets/songs.jpg";
 
 const HomePage = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  /* ✅ SMOOTH SCROLL FIX */
   useEffect(() => {
     if (location.hash) {
       const el = document.getElementById(location.hash.replace("#", ""));
@@ -32,12 +32,21 @@ const HomePage = () => {
     <div className="bg-white min-h-screen font-sans text-slate-800 flex flex-col justify-between">
 
       <div>
+
         {/* HERO */}
-        <section className="pt-32 pb-24 px-6 bg-gradient-to-r from-slate-900 to-blue-900 text-white">
-          <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <section
+          className="relative pt-32 pb-24 px-6 text-white"
+          style={{
+            backgroundImage: `url(${heroBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+          <div className="absolute inset-0 bg-black/40"></div>
+
+          <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
 
             <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }}>
-              
               <span className="text-blue-300 font-semibold uppercase text-sm">
                 Next-Gen Wellness
               </span>
@@ -46,7 +55,7 @@ const HomePage = () => {
                 MindCare AI
               </h1>
 
-              <p className="text-lg text-gray-300 mt-6 mb-10">
+              <p className="text-lg text-gray-200 mt-6 mb-10">
                 Stop managing stress. Start mastering it with AI-powered wellness.
               </p>
 
@@ -58,7 +67,7 @@ const HomePage = () => {
                 </Link>
 
                 <Link to="/assessment">
-                  <button className="border border-gray-400 px-8 py-4 rounded-xl hover:bg-white hover:text-black transition">
+                  <button className="border border-gray-300 px-8 py-4 rounded-xl hover:bg-white hover:text-black transition">
                     Start Assessment
                   </button>
                 </Link>
@@ -66,7 +75,7 @@ const HomePage = () => {
             </motion.div>
 
             <motion.img
-              src="https://cdn.memiah.co.uk/uploads/counselling-directory.org.uk/image_gallery/meditation-1717661535-hero.jpg"
+              src="https://psychcounsellingclinic.com/wp-content/uploads/2024/06/what-is-individual-therapy-768x513.jpg"
               className="rounded-3xl shadow-md"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -74,44 +83,59 @@ const HomePage = () => {
           </div>
         </section>
 
-        {/* ECOSYSTEM */}
-        <section className="py-24 px-6">
-          <div className="max-w-7xl mx-auto">
-
-            <h2 className="text-3xl font-semibold text-center mb-16">
-              MINDCARE ECOSYSTEM
+        {/* EXPERIENCE */}
+        <section className="py-24 px-6 bg-gradient-to-b from-white to-blue-50">
+          <div className="max-w-7xl mx-auto text-center">
+            <h2 className="text-3xl font-semibold mb-6">
+              EXPERIENCE A CALMER YOU
             </h2>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              <FeatureCard icon="🧠" title="AI Mood Sync" desc="Track emotions smartly." />
-              <FeatureCard icon="🌿" title="Wellness Tourism" desc="Virtual nature escapes." />
-              <FeatureCard icon="💬" title="AI Buddy" desc="Talk anytime, feel better." />
-            </div>
+            <p className="text-gray-500 max-w-2xl mx-auto mb-12">
+              Discover a personalized journey designed to reduce stress and improve wellbeing.
+            </p>
 
+            <div className="grid md:grid-cols-3 gap-8">
+              <ExperienceCard title="Personalized Relaxation" emoji="🌊" />
+              <ExperienceCard title="Mindful Activities" emoji="🧘" />
+              <ExperienceCard title="Emotional Support AI" emoji="🤖" />
+            </div>
           </div>
         </section>
 
-        {/* RELAXATION HUB */}
-        <section className="py-24 px-6 bg-slate-50">
-          <div className="max-w-7xl mx-auto">
+        {/* THERAPY */}
+        <section className="py-24 px-6 bg-gray-50">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-4xl font-semibold text-center mb-6">
+              Our Therapy Services
+            </h2>
 
-            <h3 className="text-3xl font-semibold text-center mb-12">
+            <div className="grid md:grid-cols-2 gap-12">
+              <TherapyRow emoji="👨‍👩‍👧" title="Family Therapy" desc="Improve relationships." />
+              <TherapyRow emoji="🌍" title="Nature Therapy" desc="Relax in nature." />
+              <TherapyRow emoji="🧠" title="CBT" desc="Change negative thoughts." />
+              <TherapyRow emoji="💃" title="Movement Therapy" desc="Express emotions." />
+              <TherapyRow emoji="🌸" title="Aromatherapy" desc="Relax with scents." /> 
+              <TherapyRow emoji="🎭" title="Drama Therapy" desc="Role-play healing." />
+            </div>
+          </div>
+        </section>
+
+        {/* VIDEO SECTION */}
+        <section className="py-24 px-6 bg-gradient-to-b from-blue-50 to-white">
+          <div className="max-w-7xl mx-auto text-center">
+
+            <h3 className="text-3xl font-semibold mb-12">
               CALM | RELAX | LISTEN
             </h3>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              <YouTubeCard title="DEEP RELAXATION" videoId="lFcSrYw-ARY" />
-              <YouTubeCard title="STRESS RELIEF" videoId="2OEL4P1Rz04" />
-              <YouTubeCard title="MEDITATION" videoId="1ZYbU82GVz4" />
-            </div>
+            <VideoCarousel />
 
           </div>
         </section>
 
         {/* FEATURES */}
-        <section id="explore" className="py-24 px-6">
+        <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
-
             <div className="bg-blue-50 rounded-3xl p-12">
               <h3 className="text-3xl font-semibold text-center mb-12">
                 EXPLORE FEATURES
@@ -123,94 +147,127 @@ const HomePage = () => {
                 <FeatureBox title="RELAXING" path="/relaxing" img={relaxingImg} />
                 <FeatureBox title="AI CHAT" path="/chat" img={chatImg} />
                 <FeatureBox title="RESOURCES" path="/resources" img={resourcesImg} />
-                <FeatureBox title="MOOD BASED SONG" path="/songs" img={songsImg} />
+                <FeatureBox title="SONGS" path="/songs" img={songsImg} />
               </div>
             </div>
-
           </div>
         </section>
 
         {/* ABOUT */}
-        <section id="about" className="py-24 px-6 bg-slate-900 text-white">
+        <section className="py-24 px-6 bg-slate-900 text-white">
           <div className="max-w-7xl mx-auto text-center">
-
-            <h2 className="text-4xl font-bold mb-10">
-              ABOUT US
-            </h2>
-
-            <div className="bg-slate-800 rounded-3xl p-10 shadow-md">
+            <h2 className="text-4xl font-bold mb-10">ABOUT US</h2>
+            <div className="bg-slate-800 rounded-3xl p-10">
               <AboutMindCare />
             </div>
-
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-24 px-6">
-          <div className="max-w-4xl mx-auto text-center bg-slate-100 border rounded-3xl p-12">
-
-            <span className="text-blue-600 text-sm font-semibold uppercase tracking-wide">
-              WE ARE HERE FOR YOU
-            </span>
-
-            <h4 className="text-2xl font-semibold mt-3 mb-4">
-              Need support?
-            </h4>
-
-            <p className="text-gray-500 mb-8">
-              Your AI companion is always here for you.
-            </p>
-
-            <div className="flex justify-center gap-4">
-              <button
-                onClick={() => navigate("/chat")}
-                className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700"
-              >
-                Talk to AI
-              </button>
-
-              <button className="border px-6 py-3 rounded-xl hover:bg-gray-200">
-                Contact
-              </button>
-            </div>
-
-          </div>
-        </section>
       </div>
 
-      {/* ✅ FOOTER ADDED HERE */}
       <Footer />
+    </div>
+  );
+};
+
+/* 🔥 VIDEO CAROUSEL */
+const VideoCarousel = () => {
+  const videos = [
+    { title: "Relaxation", desc: "Let go of stress and feel calm.", id: "lFcSrYw-ARY" },
+    { title: "Stress Relief", desc: "Reduce anxiety and refresh mind.", id: "2OEL4P1Rz04" },
+    { title: "Meditation", desc: "Deep focus and inner peace.", id: "1ZYbU82GVz4" },
+  ];
+
+  const [index, setIndex] = React.useState(0);
+  const [playing, setPlaying] = React.useState(false);
+
+  const getIndex = (i) => (i + videos.length) % videos.length;
+
+  const prev = videos[getIndex(index - 1)];
+  const current = videos[index];
+  const next = videos[getIndex(index + 1)];
+
+  return (
+    <div className="flex flex-col items-center">
+
+      <div className="flex items-center gap-6">
+
+        {/* LEFT */}
+        <img
+          src={`https://i.ytimg.com/vi/${prev.id}/maxresdefault.jpg`}
+          onClick={() => { setIndex(getIndex(index - 1)); setPlaying(false); }}
+          className="w-44 h-28 rounded-xl opacity-50 scale-90 blur-[1px] cursor-pointer hover:opacity-100 hover:scale-100 transition"
+        />
+
+        {/* MAIN */}
+        <div className="rounded-3xl overflow-hidden shadow-2xl">
+          {!playing ? (
+            <div onClick={() => setPlaying(true)} className="relative cursor-pointer group">
+              <img
+                src={`https://i.ytimg.com/vi/${current.id}/maxresdefault.jpg`}
+                className="w-[650px] h-[380px] object-cover"
+              />
+              <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                <div className="text-white text-4xl">▶</div>
+              </div>
+            </div>
+          ) : (
+            <iframe
+              className="w-[650px] h-[380px]"
+              src={`https://www.youtube.com/embed/${current.id}?autoplay=1&loop=1&playlist=${current.id}&modestbranding=1&rel=0`}
+              allow="autoplay"
+              allowFullScreen
+            />
+          )}
+        </div>
+
+        {/* RIGHT */}
+        <img
+          src={`https://i.ytimg.com/vi/${next.id}/maxresdefault.jpg`}
+          onClick={() => { setIndex(getIndex(index + 1)); setPlaying(false); }}
+          className="w-44 h-28 rounded-xl opacity-50 scale-90 blur-[1px] cursor-pointer hover:opacity-100 hover:scale-100 transition"
+        />
+      </div>
+
+      {/* TEXT */}
+      <div className="mt-6 text-center">
+        <h4 className="text-2xl font-semibold">{current.title}</h4>
+        <p className="text-gray-500">{current.desc}</p>
+      </div>
+
+      {/* DOTS */}
+      <div className="flex justify-center mt-4 gap-2">
+        {videos.map((_, i) => (
+          <div
+            key={i}
+            onClick={() => { setIndex(i); setPlaying(false); }}
+            className={`h-2 w-2 rounded-full cursor-pointer ${
+              i === index ? "bg-orange-500 w-6" : "bg-gray-300"
+            }`}
+          />
+        ))}
+      </div>
 
     </div>
   );
 };
 
-/* COMPONENTS */
-
-const FeatureCard = ({ icon, title, desc }) => (
-  <motion.div
-    whileHover={{ y: -5 }}
-    className="bg-white border border-slate-200 p-6 rounded-xl shadow-sm hover:shadow-md transition"
-  >
-    <div className="text-3xl mb-3">{icon}</div>
+/* OTHER COMPONENTS */
+const ExperienceCard = ({ title, emoji }) => (
+  <motion.div whileHover={{ y: -6 }} className="bg-white p-8 rounded-2xl border shadow-sm">
+    <div className="text-4xl mb-4">{emoji}</div>
     <h3 className="font-semibold">{title}</h3>
-    <p className="text-sm text-gray-500 mt-2">{desc}</p>
   </motion.div>
 );
 
-const YouTubeCard = ({ title, videoId }) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
-    className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm"
-  >
-    <iframe
-      className="w-full h-52"
-      src={`https://www.youtube.com/embed/${videoId}`}
-      title={title}
-      allowFullScreen
-    />
-    <div className="p-4">
-      <h4 className="font-medium">{title}</h4>
+const TherapyRow = ({ emoji, title, desc }) => (
+  <motion.div whileHover={{ scale: 1.02 }} className="flex gap-6">
+    <div className="w-16 h-16 flex items-center justify-center rounded-full bg-blue-900 text-white text-2xl">
+      {emoji}
+    </div>
+    <div>
+      <h3 className="font-semibold">{title}</h3>
+      <p className="text-gray-500 text-sm">{desc}</p>
     </div>
   </motion.div>
 );
@@ -219,14 +276,24 @@ const FeatureBox = ({ title, path, img }) => (
   <Link to={path}>
     <motion.div
       whileHover={{ y: -5 }}
-      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition"
+      className="bg-white rounded-xl overflow-hidden shadow flex flex-col h-full"
     >
-      <img src={img} alt={title} className="h-40 w-full object-cover" />
-      <div className="p-4">
-        <h3 className="font-semibold">{title}</h3>
+      {/* IMAGE FIX WITH ASPECT RATIO */}
+      <div className="w-full aspect-[16/9] overflow-hidden">
+        <img
+          src={img}
+          alt={title}
+          className="w-full h-full object-cover"
+        />
+      </div>
+
+      {/* TEXT */}
+      <div className="p-4 text-center font-medium flex-grow flex items-center justify-center">
+        {title}
       </div>
     </motion.div>
   </Link>
 );
 
 export default HomePage;
+
