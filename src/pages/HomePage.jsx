@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react"; // ✅ FIXED
 import { motion } from "framer-motion";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import AboutMindCare from "../components/AboutMindCare";
@@ -103,22 +103,53 @@ const HomePage = () => {
         </section>
 
         {/* THERAPY */}
-        <section className="py-24 px-6 bg-gray-50">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-semibold text-center mb-6">
-              Our Therapy Services
-            </h2>
+      <section className="py-24 px-6 bg-gradient-to-b from-gray-50 to-white">
+  <div className="max-w-6xl mx-auto">
 
-            <div className="grid md:grid-cols-2 gap-12">
-              <TherapyRow emoji="👨‍👩‍👧" title="Family Therapy" desc="Improve relationships." />
-              <TherapyRow emoji="🌍" title="Nature Therapy" desc="Relax in nature." />
-              <TherapyRow emoji="🧠" title="CBT" desc="Change negative thoughts." />
-              <TherapyRow emoji="💃" title="Movement Therapy" desc="Express emotions." />
-              <TherapyRow emoji="🌸" title="Aromatherapy" desc="Relax with scents." /> 
-              <TherapyRow emoji="🎭" title="Drama Therapy" desc="Role-play healing." />
-            </div>
-          </div>
-        </section>
+    <h2 className="text-4xl font-semibold text-center mb-4 text-slate-800">
+      Our Therapy Services
+    </h2>
+
+    <p className="text-gray-500 text-center max-w-2xl mx-auto mb-14">
+      Scientifically designed therapy methods that help improve emotional balance, reduce stress, and support mental wellbeing.
+    </p>
+
+    <div className="grid md:grid-cols-3 gap-8">
+
+      <TherapyCard
+        title="Family Therapy"
+        desc="Improves communication, resolves conflicts, and strengthens emotional relationships within families."
+      />
+
+      <TherapyCard
+        title="Nature Therapy"
+        desc="Reduces stress and anxiety by reconnecting the mind with natural environments."
+      />
+
+      <TherapyCard
+        title="Cognitive Behavioral Therapy (CBT)"
+        desc="Helps identify and change negative thoughts into healthier thinking patterns."
+      />
+
+      <TherapyCard
+        title="Movement Therapy"
+        desc="Uses body movement to release emotional tension and improve mental clarity."
+      />
+
+      <TherapyCard
+        title="Aromatherapy"
+        desc="Uses natural scents to calm the mind, reduce anxiety, and improve sleep quality."
+      />
+
+      <TherapyCard
+        title="Drama Therapy"
+        desc="Uses role-play and storytelling to express emotions and support psychological healing."
+      />
+
+    </div>
+
+  </div>
+</section>
 
         {/* VIDEO SECTION */}
         <section className="py-24 px-6 bg-gradient-to-b from-blue-50 to-white">
@@ -133,8 +164,8 @@ const HomePage = () => {
           </div>
         </section>
 
-        {/* FEATURES */}
-        <section className="py-24 px-6">
+        {/* FEATURES (✅ ADDED ID FOR EXPLORE) */}
+        <section id="explore" className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="bg-blue-50 rounded-3xl p-12">
               <h3 className="text-3xl font-semibold text-center mb-12">
@@ -153,15 +184,21 @@ const HomePage = () => {
           </div>
         </section>
 
-        {/* ABOUT */}
-        <section className="py-24 px-6 bg-slate-900 text-white">
-          <div className="max-w-7xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-10">ABOUT US</h2>
-            <div className="bg-slate-800 rounded-3xl p-10">
-              <AboutMindCare />
-            </div>
-          </div>
-        </section>
+        {/* ABOUT (✅ ADDED ID FOR ABOUT) */}
+{/* ABOUT (✅ ADDED ID FOR ABOUT) */}
+<section id="about" className="py-24 px-6 bg-white">
+  <div className="max-w-7xl mx-auto text-center">
+
+    <h2 className="text-4xl font-bold mb-10 text-slate-800">
+      ABOUT US
+    </h2>
+
+    <div className="rounded-3xl p-10 border border-gray-200 bg-white shadow-lg">
+      <AboutMindCare />
+    </div>
+
+  </div>
+</section>
 
       </div>
 
@@ -176,10 +213,12 @@ const VideoCarousel = () => {
     { title: "Relaxation", desc: "Let go of stress and feel calm.", id: "lFcSrYw-ARY" },
     { title: "Stress Relief", desc: "Reduce anxiety and refresh mind.", id: "2OEL4P1Rz04" },
     { title: "Meditation", desc: "Deep focus and inner peace.", id: "1ZYbU82GVz4" },
+    { title: "Deep Sleep Music", desc: "Helps you fall into deep sleep.", id: "DWcJFNfaw9c" },
+    { title: "Ocean Waves Relaxation", desc: "Calm sea sounds for peace.", id: "eKFTSSKCzWA" },
   ];
 
-  const [index, setIndex] = React.useState(0);
-  const [playing, setPlaying] = React.useState(false);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
   const getIndex = (i) => (i + videos.length) % videos.length;
 
@@ -192,19 +231,17 @@ const VideoCarousel = () => {
 
       <div className="flex items-center gap-6">
 
-        {/* LEFT */}
         <img
-          src={`https://i.ytimg.com/vi/${prev.id}/maxresdefault.jpg`}
+          src={`https://img.youtube.com/vi/${prev.id}/hqdefault.jpg`}
           onClick={() => { setIndex(getIndex(index - 1)); setPlaying(false); }}
           className="w-44 h-28 rounded-xl opacity-50 scale-90 blur-[1px] cursor-pointer hover:opacity-100 hover:scale-100 transition"
         />
 
-        {/* MAIN */}
         <div className="rounded-3xl overflow-hidden shadow-2xl">
           {!playing ? (
             <div onClick={() => setPlaying(true)} className="relative cursor-pointer group">
               <img
-                src={`https://i.ytimg.com/vi/${current.id}/maxresdefault.jpg`}
+                src={`https://img.youtube.com/vi/${current.id}/hqdefault.jpg`}
                 className="w-[650px] h-[380px] object-cover"
               />
               <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
@@ -221,21 +258,18 @@ const VideoCarousel = () => {
           )}
         </div>
 
-        {/* RIGHT */}
         <img
-          src={`https://i.ytimg.com/vi/${next.id}/maxresdefault.jpg`}
+          src={`https://img.youtube.com/vi/${next.id}/hqdefault.jpg`}
           onClick={() => { setIndex(getIndex(index + 1)); setPlaying(false); }}
           className="w-44 h-28 rounded-xl opacity-50 scale-90 blur-[1px] cursor-pointer hover:opacity-100 hover:scale-100 transition"
         />
       </div>
 
-      {/* TEXT */}
       <div className="mt-6 text-center">
         <h4 className="text-2xl font-semibold">{current.title}</h4>
         <p className="text-gray-500">{current.desc}</p>
       </div>
 
-      {/* DOTS */}
       <div className="flex justify-center mt-4 gap-2">
         {videos.map((_, i) => (
           <div
@@ -260,16 +294,20 @@ const ExperienceCard = ({ title, emoji }) => (
   </motion.div>
 );
 
-const TherapyRow = ({ emoji, title, desc }) => (
-  <motion.div whileHover={{ scale: 1.02 }} className="flex gap-6">
-    <div className="w-16 h-16 flex items-center justify-center rounded-full bg-blue-900 text-white text-2xl">
-      {emoji}
-    </div>
-    <div>
-      <h3 className="font-semibold">{title}</h3>
-      <p className="text-gray-500 text-sm">{desc}</p>
-    </div>
-  </motion.div>
+const TherapyCard = ({ title, desc }) => (
+  <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl transition duration-300 hover:-translate-y-1">
+
+    <h3 className="text-lg font-semibold text-slate-800 mb-3">
+      {title}
+    </h3>
+
+    <p className="text-gray-500 text-sm leading-relaxed">
+      {desc}
+    </p>
+
+    <div className="mt-4 h-1 w-12 bg-blue-500 rounded-full"></div>
+
+  </div>
 );
 
 const FeatureBox = ({ title, path, img }) => (
@@ -278,16 +316,9 @@ const FeatureBox = ({ title, path, img }) => (
       whileHover={{ y: -5 }}
       className="bg-white rounded-xl overflow-hidden shadow flex flex-col h-full"
     >
-      {/* IMAGE FIX WITH ASPECT RATIO */}
       <div className="w-full aspect-[16/9] overflow-hidden">
-        <img
-          src={img}
-          alt={title}
-          className="w-full h-full object-cover"
-        />
+        <img src={img} alt={title} className="w-full h-full object-cover" />
       </div>
-
-      {/* TEXT */}
       <div className="p-4 text-center font-medium flex-grow flex items-center justify-center">
         {title}
       </div>
@@ -296,4 +327,3 @@ const FeatureBox = ({ title, path, img }) => (
 );
 
 export default HomePage;
-
